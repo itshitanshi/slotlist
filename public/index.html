@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slotlist: shared sign-up lists</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><a href="/">Slotlist</a><span id="live" hidden></span></header>
+  <main>
+    <section id="home" hidden>
+      <h1>A sign-up list nobody can overwrite</h1>
+      <p class="muted">Make a list, drop the link in your group, and watch names arrive.</p>
+      <form id="create" class="card">
+        <label>Title <input name="title" maxlength="100" required placeholder="Sunday badminton, 7 am"></label>
+        <label>Details <span class="muted">(optional)</span><input name="details" maxlength="300" placeholder="Court 3, bring your own racket"></label>
+        <label>Slot limit <span class="muted">(leave empty for no limit)</span><input name="limit" type="number" min="1" max="2000" inputmode="numeric"></label>
+        <button>Create list</button>
+      </form>
+      <div id="recent"></div>
+    </section>
+
+    <section id="list" hidden>
+      <h1 id="title"></h1>
+      <p id="details" class="muted"></p>
+      <p id="count" class="count"></p>
+
+      <form id="join" class="card row">
+        <input name="name" maxlength="60" required placeholder="Your name" aria-label="Your name" autocomplete="name">
+        <button>Join list</button>
+      </form>
+      <div id="mine" class="card" hidden>
+        <p id="status"></p>
+        <form id="rename" class="row">
+          <input name="name" maxlength="60" required aria-label="Edit your name">
+          <button>Save name</button>
+          <button type="button" id="leave" class="quiet">Leave list</button>
+        </form>
+      </div>
+
+      <ol id="confirmed" class="sheet"></ol>
+      <h2 id="waithead" hidden>Waitlist</h2>
+      <ol id="waitlist" class="sheet waiting"></ol>
+
+      <button id="share" class="wide">Share link</button>
+
+      <div id="organizer" class="card" hidden>
+        <h2>Organizer tools</h2>
+        <form id="limitform" class="row">
+          <input name="limit" type="number" min="1" max="2000" placeholder="No limit" aria-label="Slot limit">
+          <button>Update limit</button>
+        </form>
+        <div class="row wrap">
+          <button type="button" id="copytext">Copy WhatsApp text</button>
+          <a class="button" id="csv">Download CSV</a>
+          <button type="button" id="pdf">Download PDF</button>
+          <button type="button" id="adminlink" class="quiet">Copy organizer link</button>
+        </div>
+        <p class="muted small">Keep the organizer link private. It gives organizer access on another device.</p>
+        <textarea id="preview" rows="8" readonly hidden></textarea>
+      </div>
+    </section>
+  </main>
+  <p id="toast" role="status" aria-live="polite" hidden></p>
+  <script src="/pdf.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
